@@ -1,0 +1,42 @@
+{
+  "_comment": [
+    "AWS IoT Core policy for the LoRaWAN bridge.",
+    "Replace ACCOUNT_ID with your 12-digit AWS account number, and adjust the",
+    "region if you are not in us-east-1. Attach this policy to the certificate",
+    "used by bridge/ttn_to_awsiot.py (AWS IoT Core > Security > Certificates >",
+    "your certificate > Actions > Attach policy).",
+    "Remove this _comment key before pasting it into the console.",
+    "",
+    "The client ID in the Connect statement must match AWS_IOT_CLIENT_ID in .env.",
+    "AWS IoT closes the connection without an error message when a publish is not",
+    "allowed, so a policy that grants Connect but not Publish looks like a network",
+    "fault: the client connects, publishes once, and is immediately disconnected."
+  ],
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowConnectAsBridge",
+      "Effect": "Allow",
+      "Action": "iot:Connect",
+      "Resource": "arn:aws:iot:us-east-1:ACCOUNT_ID:client/Kurc-Building-Central"
+    },
+    {
+      "Sid": "AllowPublishUplinks",
+      "Effect": "Allow",
+      "Action": "iot:Publish",
+      "Resource": "arn:aws:iot:us-east-1:ACCOUNT_ID:topic/lorawan/*"
+    },
+    {
+      "Sid": "AllowSubscribeDownlinkCommands",
+      "Effect": "Allow",
+      "Action": "iot:Subscribe",
+      "Resource": "arn:aws:iot:us-east-1:ACCOUNT_ID:topicfilter/lorawan/*"
+    },
+    {
+      "Sid": "AllowReceiveDownlinkCommands",
+      "Effect": "Allow",
+      "Action": "iot:Receive",
+      "Resource": "arn:aws:iot:us-east-1:ACCOUNT_ID:topic/lorawan/*"
+    }
+  ]
+}

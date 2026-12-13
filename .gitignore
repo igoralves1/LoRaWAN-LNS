@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- LoRaWAN project ---
+certificates/
+*.pem
+*.pem.crt
+*.pem.key
+.env
+.venv/
+.DS_Store
+simulator/.state-*.json

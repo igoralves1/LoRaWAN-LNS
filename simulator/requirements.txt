@@ -1,0 +1,6 @@
+# Python dependencies for the LoRaWAN simulator and the AWS IoT bridge.
+#   python3 -m venv .venv
+#   .venv/bin/pip install -r simulator/requirements.txt
+
+pycryptodome>=3.20   # AES-128 and AES-CMAC, used for LoRaWAN MIC and payload encryption
+paho-mqtt>=2.0       # MQTT client for both the TTN and the AWS IoT Core connections
